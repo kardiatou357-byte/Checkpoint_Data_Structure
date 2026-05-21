@@ -1,0 +1,44 @@
+ALGORITHM dot_product_orthogonality
+
+VAR
+    n, i, k, dim : integer
+    v1, v2 : array of real
+    sum, ps : real
+
+BEGIN
+    sum = 0
+    FOR i = 0 TO length(v1) - 1 DO
+        sum = sum + (v1[i] * v2[i])
+    END FOR
+    RETURN sum
+END FUNCTION
+
+BEGIN
+    PRINT ("Enter the number of vector pairs: ");
+    READ n
+
+    FOR k = 1 TO n DO
+        PRINT ("Vector pair number: ", k);
+        PRINT ("Enter the dimension of the vectors: ");
+        READ dim
+
+        PRINT ("Enter first vector v1: ");
+        FOR i = 0 TO dim - 1 DO
+            PRINT ("v1[", i, "] = ");
+            READ v1[i]
+        END FOR
+
+        PRINT ("Enter second vector v2: ");
+        FOR i = 0 TO dim - 1 DO
+            PRINT ("v2[", i, "] = ");
+            READ v2[i]
+        END FOR
+
+        ps = dot_product(v1, v2)
+        IF ps = 0 THEN
+            PRINT ("The two vectors are orthogonal");
+        ELSE
+            PRINT ("The two vectors are not orthogonal");
+        END IF
+    END FOR
+END

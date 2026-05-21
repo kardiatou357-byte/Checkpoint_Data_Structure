@@ -1,0 +1,42 @@
+ALGORITHM sum_distinct_elements
+VAR
+    set1[], set2[]: array of integers
+    sum, i, j : integer
+    present : boolean
+
+BEGIN
+    sum = 0
+    FOR i FROM 0 TO length(set1) - 1 DO
+        present =false
+        FOR j FROM 0 TO length(set2) - 1 DO
+            IF set1[i] = set2[j] THEN
+                present = true
+                EXIT FOR
+            END IF
+        END FOR
+        IF present = false THEN
+            sum = sum + set1[i]
+        END IF
+    END FOR
+    FOR i FROM 0 TO length(set2) - 1 DO
+        present =false
+        FOR j FROM 0 TO length(set1) - 1 DO
+            IF set2[i] = set1[j] THEN
+                present = true
+                EXIT FOR
+            END IF
+        END FOR
+        IF present = false THEN
+            sum = sum + set2[i]
+        END IF
+    END FOR
+
+    // Display the result
+    PRINT ("Sum of distinct elements: ", sum);
+END
+
+ 
+>> git commit -m "Data_Structure" 
+>> git branch -M main 
+>> git remote add origin https://github.com/kardiatou357-byte/Checkpoint_Data_Structure.git
+>>  
